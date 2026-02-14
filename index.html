@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruds Edits | Professional Video Editing</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{background:#0f172a;color:white;padding:20px}
+
+/* Hero */
+.hero{text-align:center;margin-bottom:60px}
+.hero h1{font-size:40px;color:#38bdf8;text-shadow:0 0 20px #38bdf8}
+.hero p{margin-top:10px;color:#cbd5e1}
+.cta{
+    display:inline-block;margin-top:20px;padding:12px 30px;
+    background:#25D366;border-radius:30px;color:white;
+    text-decoration:none;transition:0.3s
+}
+.cta:hover{transform:scale(1.1);background:#1ebe5d}
+
+/* Pricing */
+.pricing{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-bottom:60px}
+.card{
+    background:#1e293b;padding:30px;border-radius:20px;
+    width:280px;text-align:center;transition:0.4s;
+    border:1px solid rgba(56,189,248,0.2)
+}
+.card:hover{transform:translateY(-10px);box-shadow:0 0 25px #38bdf8}
+.price{font-size:24px;margin:15px 0;color:#38bdf8;text-shadow:0 0 10px #38bdf8}
+
+/* Demo */
+.demo{text-align:center;margin-bottom:60px}
+.demo iframe{
+    width:100%;max-width:600px;height:300px;
+    border-radius:15px;margin-top:20px
+}
+.youtube-btn{
+    display:inline-block;margin-top:20px;padding:12px 25px;
+    background:#FF0000;color:white;border-radius:30px;
+    text-decoration:none;transition:0.3s
+}
+.youtube-btn:hover{background:#cc0000;transform:scale(1.05)}
+
+/* Client Management */
+.management{
+    background:#1e293b;padding:30px;border-radius:20px;
+    max-width:700px;margin:0 auto 40px
+}
+.management h2{text-align:center;margin-bottom:20px;color:#38bdf8}
+
+input{
+    width:100%;padding:10px;margin-bottom:15px;
+    background:#0f172a;border:1px solid #334155;
+    color:white;border-radius:10px
+}
+
+button{
+    width:100%;padding:12px;background:#38bdf8;
+    border:none;border-radius:10px;cursor:pointer;
+    transition:0.3s
+}
+button:hover{background:#0ea5e9}
+
+/* Table */
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{padding:10px;text-align:center;border:1px solid #334155}
+th{background:#334155}
+
+/* Footer */
+.footer{text-align:center;margin-top:50px;color:#94a3b8}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+    <h1>Ruds Edits</h1>
+    <p>Turning Raw Clips into Cinematic Stories 🎬</p>
+    <a href="https://wa.me/916207286776?text=Hello%20Ruds%20Edits,%20Mujhe%20video%20edit%20karwani%20hai."
+       class="cta" target="_blank">📲 Contact on WhatsApp</a>
+</div>
+
+<!-- Pricing -->
+<div class="pricing">
+    <div class="card">
+        <h2>🎬 Short Video Editing</h2>
+        <div class="price">₹100 - ₹500</div>
+        <p>Reels, Shorts, Small Clips</p>
+    </div>
+
+    <div class="card">
+        <h2>🎥 Long Video Editing</h2>
+        <div class="price">₹500 - ₹1000</div>
+        <p>Vlogs, Wedding, YouTube Videos</p>
+    </div>
+</div>
+
+<!-- Demo -->
+<div class="demo">
+    <h2>🎥 Watch My Demo Edits</h2>
+    <iframe src="https://www.youtube.com/embed?listType=user_uploads&list=RudezAE"></iframe>
+    <br>
+    <a href="https://www.youtube.com/@RudezAE" target="_blank" class="youtube-btn">
+        🔴 Visit My YouTube Channel
+    </a>
+</div>
+
+<!-- Client Save System -->
+<div class="management">
+    <h2>Client Management</h2>
+
+    <input type="text" id="clientName" placeholder="Client Name">
+    <input type="number" id="totalAmount" placeholder="Total Amount (₹)">
+    <input type="number" id="paidAmount" placeholder="Paid Amount (₹)">
+    <input type="text" id="status" placeholder="Payment Status (Manual Entry)">
+    
+    <button onclick="saveClient()">Save Client</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Total</th>
+                <th>Paid</th>
+                <th>Status</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody id="clientTable"></tbody>
+    </table>
+</div>
+
+<div class="footer">
+    © 2026 Ruds Edits | Contact: 6207286776
+</div>
+
+<script>
+let clients = JSON.parse(localStorage.getItem("clients")) || [];
+
+function saveClient(){
+    let name=document.getElementById("clientName").value;
+    let total=document.getElementById("totalAmount").value;
+    let paid=document.getElementById("paidAmount").value;
+    let status=document.getElementById("status").value;
+
+    clients.push({name,total,paid,status});
+    localStorage.setItem("clients",JSON.stringify(clients));
+    displayClients();
+}
+
+function displayClients(){
+    let table=document.getElementById("clientTable");
+    table.innerHTML="";
+    clients.forEach((c,i)=>{
+        table.innerHTML+=`
+        <tr>
+            <td>${c.name}</td>
+            <td>₹${c.total}</td>
+            <td>₹${c.paid}</td>
+            <td>${c.status}</td>
+            <td><button onclick="deleteClient(${i})">❌</button></td>
+        </tr>`;
+    });
+}
+
+function deleteClient(i){
+    clients.splice(i,1);
+    localStorage.setItem("clients",JSON.stringify(clients));
+    displayClients();
+}
+
+displayClients();
+</script>
+
+</body>
+</html>
